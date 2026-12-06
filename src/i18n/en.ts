@@ -1,0 +1,111 @@
+import type { Dict } from './nl';
+
+export const en: Dict = {
+  meta: {
+    title: 'MietWert – We buy your rented home or building',
+    description: 'MietWert buys rented homes and buildings directly from owners. Fair offer, no agent fees, tenants stay in place.',
+  },
+  nav: { home: 'Home', how: 'How it works', about: 'About', sell: 'Sell your property', cta: 'Get an offer', menu: 'Menu', lang: 'Language' },
+  hero: {
+    eyebrow: 'Sell rented property directly',
+    title: 'Your rented property sold, without the hassle.',
+    text: 'We buy rented homes and buildings directly from owners. No agent, no renovation, no tenants forced to move. You receive a fair, no-obligation offer within 48 hours.',
+    points: ['No agent fees', 'Tenants stay in place', 'Offer within 48 hours'],
+    photoAlt: 'Miniature house with keys on a wooden table',
+  },
+  form: {
+    title: 'Leave your details',
+    lead: 'We will contact you within one business day.',
+    name: 'Full name', email: 'Email address', phone: 'Phone number',
+    street: 'Property address', postcode: 'Postcode', city: 'City',
+    type: 'Property type', types: ['House', 'Apartment', 'Apartment building', 'Mixed-use building (residential/commercial)', 'Other'],
+    choose: 'Please choose',
+    units: 'Number of rented units',
+    message: 'Comments (optional)',
+    consent: 'I agree that MietWert may use my details to contact me. See the',
+    privacy: 'privacy policy',
+    submit: 'Send my details',
+    sending: 'Sending…',
+    error: 'Something went wrong. Please try again or call us.',
+    required: 'Required field',
+    note: 'Free and non-binding. We never share your details with third parties.',
+  },
+  steps: {
+    title: 'Three steps to sold',
+    items: [
+      { t: 'Share your details', d: 'Fill in the short form. It takes two minutes.' },
+      { t: 'Receive a fair offer', d: 'We assess your property and make a no-obligation offer within 48 hours.' },
+      { t: 'Close at the notary', d: 'Agreed? We handle everything and you close on a date of your choice.' },
+    ],
+  },
+  why: {
+    title: 'Why sell to MietWert?',
+    items: [
+      { t: 'Sell with tenants', d: 'Your tenants simply stay. No notice periods, no vacancy.' },
+      { t: 'No costs', d: 'No agent commission, no valuation fees and no hidden surcharges.' },
+      { t: 'Speed and certainty', d: 'A firm offer and a fixed date, with no buyers dropping out or financing conditions.' },
+      { t: 'Personal contact', d: 'One dedicated contact guides you from first call to handover of the keys.' },
+    ],
+    photoAlt: 'Modern office and apartment buildings',
+  },
+  stats: [
+    { n: '48 hours', l: 'to your offer' },
+    { n: '€0', l: 'cost to you' },
+    { n: '100%', l: 'no obligation' },
+  ],
+  faq: {
+    title: 'Frequently asked questions',
+    items: [
+      { q: 'What kind of property do you buy?', a: 'Rented houses, apartments, apartment buildings and mixed-use buildings. A single property or a whole portfolio.' },
+      { q: 'What happens to my tenants?', a: 'Nothing changes. Existing leases continue on the same terms. We take over as landlord.' },
+      { q: 'What does it cost me?', a: 'Nothing. We charge no agent, valuation or brokerage fees. We discuss notary costs openly with you up front.' },
+      { q: 'How fast can I sell?', a: 'You receive an offer within 48 hours. After agreeing, closing usually takes a few weeks, or later if you prefer.' },
+      { q: 'Am I obliged to sell after the offer?', a: 'No. The offer is entirely non-binding.' },
+    ],
+  },
+  cta: { title: 'Curious what your property is worth?', text: 'Leave your details. We make a fair offer, with no obligation.', button: 'Request an offer' },
+  how: {
+    title: 'How it works', lead: 'From first contact to handover of the keys: a clear process without surprises.',
+    timeline: [
+      { t: 'Day 1: Introduction', d: 'You leave your details. We call or email within one business day for a short chat about your property and your wishes.' },
+      { t: 'Day 2–3: Fair offer', d: 'Based on location, condition, rental income and lease terms, we prepare an offer. You receive it in writing, with no obligation.' },
+      { t: 'Week 1–2: Agreement', d: 'If you agree, we set out the price, closing date and conditions in a purchase agreement.' },
+      { t: 'Week 3–6: Handover', d: 'At the notary you sign the deed. You receive the purchase price and we handle the handover to the tenants.' },
+    ],
+    buyTitle: 'What we buy',
+    buy: ['Rented single-family homes', 'Apartments', 'Entire apartment buildings', 'Mixed-use buildings with residential and commercial space', 'Property portfolios'],
+    photoAlt: 'Glass office buildings seen from street level',
+  },
+  about: {
+    title: 'About MietWert',
+    lead: 'MietWert is a property buyer with one goal: to give owners of rented property a fair, fast and personal way out.',
+    story: 'Many owners want to sell but dread a long sales process with viewings, tenants having to leave and uncertainty over financing. So we buy ourselves, with our own funds, and take over the property as it is, tenants included.',
+    valuesTitle: 'What we stand for',
+    values: [
+      { t: 'Honesty', d: 'A clear offer, with an explanation of how we reach the figure.' },
+      { t: 'Respect for tenants', d: 'Tenants keep their home, their lease and their rights.' },
+      { t: 'Reliability', d: 'We do what we agree. On time and in full.' },
+    ],
+    demo: 'This is a demonstration website with test data. MietWert is a fictional company.',
+  },
+  sell: { title: 'Sell your rented property', lead: 'Fill in the form and receive a fair, no-obligation offer within 48 hours.', contactTitle: 'Prefer to talk?', hours: 'Mon–Fri 09:00–18:00' },
+  thanks: { title: 'Thank you!', text: 'We have received your details and will contact you within one business day.', back: 'Back to home' },
+  privacy: {
+    title: 'Privacy policy',
+    sections: [
+      { t: 'Who we are', d: 'MietWert is responsible for processing your personal data as described in this policy. This is a demonstration website; please use test data only.' },
+      { t: 'What data we process', d: 'Name, email address, phone number, address and characteristics of your property, and any comments you enter in the form.' },
+      { t: 'What we use it for', d: 'Solely to contact you about the possible purchase of your property. The legal basis is your consent (Art. 6(1)(a) GDPR).' },
+      { t: 'Retention and sharing', d: 'We keep your data for at most 12 months after our last contact and do not share it with third parties, apart from our hosting provider that processes the form.' },
+      { t: 'Your rights', d: 'You may access, correct or delete your data and withdraw consent at any time via info@mietwert.example.' },
+      { t: 'Cookies', d: 'This website uses no tracking or marketing cookies.' },
+    ],
+  },
+  imprint: {
+    title: 'Legal notice',
+    note: 'Fictional company with test data, for demonstration purposes only.',
+    rows: [['Company', 'MietWert GmbH (fictional)'], ['Address', 'Musterstraße 12, 10115 Berlin, Germany'], ['Represented by', 'Max Mustermann, Managing Director'], ['Commercial register', 'Amtsgericht Berlin, HRB 000000'], ['VAT ID', 'DE000000000'], ['Email', 'info@mietwert.example'], ['Phone', '+49 30 0000 0000']],
+  },
+  footer: { tagline: 'We buy rented property directly from owners.', links: 'Pages', legal: 'Legal', privacy: 'Privacy', imprint: 'Legal notice', rights: 'All rights reserved.', demo: 'Demo site with test data.' },
+  notFound: { title: 'Page not found', text: 'This page does not exist.', back: 'Back to home' },
+};
