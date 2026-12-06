@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { dicts, href, staticPaths, type Lang } from '../../i18n';
+export const getStaticPaths = staticPaths;
+const lang = Astro.params.lang as Lang;
+const d = dicts[lang];
+const a = d.about;
+---
+<Base lang={lang} page="about" title={a.title}>
+  <section class="section">
+    <div class="container-x max-w-3xl">
+      <h1 class="text-4xl font-semibold sm:text-5xl">{a.title}</h1>
+      <p class="mt-5 text-xl text-navy-900">{a.lead}</p>
+      <p class="mt-5">{a.story}</p>
+      <h2 class="mt-12 text-2xl font-semibold">{a.valuesTitle}</h2>
+      <div class="mt-6 grid gap-5 sm:grid-cols-3">
+        {a.values.map((v) => (
+          <div class="rounded-2xl bg-white p-5 ring-1 ring-navy-900/10">
+            <h3 class="text-lg font-semibold">{v.t}</h3><p class="mt-2 text-sm">{v.d}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-10 rounded-lg bg-navy-100 p-4 text-sm">{a.demo}</p>
+      <a href={href(lang, 'sell')} class="btn mt-8">{d.cta.button}</a>
+    </div>
+  </section>
+</Base>

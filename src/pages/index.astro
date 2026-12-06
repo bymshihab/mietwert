@@ -1,0 +1,17 @@
+---
+// Root: send visitors to their browser language (default Dutch).
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <title>MietWert</title>
+    <meta http-equiv="refresh" content="0; url=/nl/" />
+    <link rel="canonical" href="/nl/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      location.replace(/^nl/i.test(navigator.language) ? '/nl/' : '/en/');
+    </script>
+  </head>
+  <body><a href="/nl/">MietWert</a> · <a href="/en/">English</a></body>
+</html>

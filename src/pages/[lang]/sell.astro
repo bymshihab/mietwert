@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { dicts, staticPaths, type Lang } from '../../i18n';
+export const getStaticPaths = staticPaths;
+const lang = Astro.params.lang as Lang;
+const s = dicts[lang].sell;
+---
+<Base lang={lang} page="sell" title={s.title}>
+  <section class="section">
+    <div class="container-x grid gap-10 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <h1 class="text-4xl font-semibold">{s.title}</h1>
+        <p class="mt-4 text-lg">{s.lead}</p>
+        <ul class="mt-6 space-y-2">
+          {dicts[lang].hero.points.map((p) => <li class="flex gap-3 font-medium text-navy-900"><span class="text-amber-600">✓</span>{p}</li>)}
+        </ul>
+        <h2 class="mt-10 text-xl font-semibold">{s.contactTitle}</h2>
+        <p class="mt-2">+49 30 0000 0000<br />info@mietwert.example<br /><span class="text-sm">{s.hours}</span></p>
+      </div>
+      <div class="lg:col-span-3"><LeadForm lang={lang} id="sell" /></div>
+    </div>
+  </section>
+</Base>

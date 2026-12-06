@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { dicts, href } from '../i18n';
+// Language isn't known on a 404; default to Dutch, show both links.
+---
+<Base lang="nl" page="">
+  <section class="section text-center">
+    <div class="container-x max-w-xl">
+      <h1 class="text-5xl font-semibold">404</h1>
+      <p class="mt-4 text-lg">{dicts.nl.notFound.text} / {dicts.en.notFound.text}</p>
+      <div class="mt-8 flex justify-center gap-3">
+        <a href={href('nl')} class="btn">Nederlands</a>
+        <a href={href('en')} class="btn-outline">English</a>
+      </div>
+    </div>
+  </section>
+</Base>

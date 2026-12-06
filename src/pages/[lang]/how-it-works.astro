@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { dicts, href, staticPaths, type Lang } from '../../i18n';
+export const getStaticPaths = staticPaths;
+const lang = Astro.params.lang as Lang;
+const d = dicts[lang];
+const h = d.how;
+---
+<Base lang={lang} page="how-it-works" title={h.title}>
+  <section class="section">
+    <div class="container-x max-w-4xl">
+      <h1 class="text-4xl font-semibold sm:text-5xl">{h.title}</h1>
+      <p class="mt-4 text-lg">{h.lead}</p>
+      <ol class="mt-10 space-y-8 border-l-2 border-amber-500 pl-8">
+        {h.timeline.map((s) => (
+          <li class="relative">
+            <span class="absolute -left-[41px] top-1.5 size-4 rounded-full border-4 border-paper bg-amber-500"></span>
+            <h2 class="text-xl font-semibold">{s.t}</h2>
+            <p class="mt-1">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="bg-white section">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-3xl font-semibold">{h.buyTitle}</h2>
+        <ul class="mt-6 space-y-3">
+          {h.buy.map((b) => <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-amber-500"></span>{b}</li>)}
+        </ul>
+        <a href={href(lang, 'sell')} class="btn mt-8">{d.cta.button}</a>
+      </div>
+      <img src="/img/building.jpg" alt={h.photoAlt} width="1400" height="933" loading="lazy" class="aspect-[4/3] w-full rounded-2xl object-cover" />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { dicts, href, staticPaths, type Lang } from '../../i18n';
+export const getStaticPaths = staticPaths;
+const lang = Astro.params.lang as Lang;
+const t = dicts[lang].thanks;
+---
+<Base lang={lang} page="thanks" title={t.title}>
+  <section class="section text-center">
+    <div class="container-x max-w-xl">
+      <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-amber-500 text-3xl text-navy-950" aria-hidden="true">✓</span>
+      <h1 class="mt-6 text-4xl font-semibold">{t.title}</h1>
+      <p class="mt-4 text-lg">{t.text}</p>
+      <a href={href(lang)} class="btn-outline mt-8">{t.back}</a>
+    </div>
+  </section>
+</Base>
