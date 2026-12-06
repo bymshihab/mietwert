@@ -1,5 +1,6 @@
 ---
-import { dicts, href, languages, type Lang, type Page } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+import { dicts, href, type Lang, type Page } from '../i18n';
 const { lang, page } = Astro.props as { lang: Lang; page: Page };
 const t = dicts[lang].nav;
 const links: [Page, string][] = [['', t.home], ['how-it-works', t.how], ['about', t.about]];
@@ -16,12 +17,7 @@ const links: [Page, string][] = [['', t.home], ['how-it-works', t.how], ['about'
     </nav>
 
     <div class="flex items-center gap-3">
-      <div class="flex overflow-hidden rounded-md border border-navy-900/25 text-xs font-semibold" role="group" aria-label={t.lang}>
-        {languages.map((l) => (
-          <a href={href(l, page)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}
-             class="px-2.5 py-1.5 uppercase text-navy-900 aria-[current=true]:bg-navy-900 aria-[current=true]:text-white">{l}</a>
-        ))}
-      </div>
+      <LangSwitch lang={lang} page={page} label={t.lang} />
       <a href={href(lang, 'sell')} class="btn hidden !px-4 !py-2 text-sm lg:inline-flex">{t.cta}</a>
       <button id="menu-btn" class="rounded-md p-2 text-navy-900 md:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label={t.menu}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>

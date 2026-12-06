@@ -1,0 +1,28 @@
+---
+import Flag from "./Flag.astro";
+import { href, languages, type Lang, type Page } from '../i18n';
+const { lang, page, label } = Astro.props as { lang: Lang; page: Page; label: string };
+const names: Record<Lang, string> = { nl: 'Nederlands', en: 'English' };
+---
+<details class="relative" data-lang-switch>
+  <summary class="flex cursor-pointer list-none items-center gap-2 rounded-md border border-navy-900/25 bg-white px-2.5 py-1.5 text-sm font-semibold uppercase text-navy-900 hover:border-navy-900/60 [&::-webkit-details-marker]:hidden" aria-label={`${label}: ${names[lang]}`}>
+    <Flag lang={lang} />
+    {lang}
+    <svg class="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z" /></svg>
+  </summary>
+  <ul class="absolute right-0 mt-2 min-w-40 overflow-hidden rounded-lg border border-navy-900/15 bg-white py-1 shadow-lg">
+    {languages.map((l) => (
+      <li>
+        <a href={href(l, page)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}
+           class="flex items-center gap-3 px-3 py-2 text-sm text-navy-900 hover:bg-navy-100 aria-[current=true]:font-semibold">
+          <Flag lang={l} />{names[l]}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+<script>
+  const sw = document.querySelector<HTMLDetailsElement>('[data-lang-switch]');
+  document.addEventListener('click', (e) => { if (sw && !sw.contains(e.target as Node)) sw.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sw) sw.open = false; });
+</script>

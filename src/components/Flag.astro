@@ -1,0 +1,9 @@
+---
+import type { Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+---
+{lang === 'nl' ? (
+  <svg class="h-4 w-6 shrink-0 rounded-[2px] ring-1 ring-black/15" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="2" fill="#AE1C28"/><rect y="2" width="9" height="2" fill="#fff"/><rect y="4" width="9" height="2" fill="#21468B"/></svg>
+) : (
+  <svg class="h-4 w-6 shrink-0 rounded-[2px] ring-1 ring-black/15" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.5"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>
+)}
