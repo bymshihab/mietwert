@@ -2,6 +2,8 @@
 
 Bilingual (Dutch / English) marketing site for **MietWert**, a fictional German company that buys rented homes and buildings directly from owners. Primary goal: property owners leave their details so MietWert can contact them. All data is test data.
 
+- **Live site:** https://loquacious-macaron-6e52da.netlify.app
+- **Repository:** https://github.com/bymshihab/mietwert
 - **Stack:** [Astro](https://astro.build) (static) · Tailwind CSS v4 · Netlify Forms for the lead form
 - **Languages:** `/nl/` and `/en/`; the header switch keeps you on the same page; `/` redirects by browser language
 - **Pages:** Home (hero with lead form, steps, benefits, FAQ), How it works, About, Sell (full form), Thank-you, Privacy, Legal notice, 404
