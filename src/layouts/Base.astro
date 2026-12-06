@@ -30,10 +30,10 @@ const canonical = new URL(href(lang, page), site).href;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/img/hero.jpg', site).href} />
   </head>
-  <body>
+  <body class="flex min-h-screen flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
     <Header lang={lang} page={page} />
-    <main id="main"><slot /></main>
+    <main id="main" class="flex-1"><slot /></main>
     <Footer lang={lang} />
   </body>
 </html>
