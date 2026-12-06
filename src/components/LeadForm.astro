@@ -1,0 +1,98 @@
+---
+import { dicts, href, type Lang } from '../i18n';
+const { lang, compact = false, id = 'lead' } = Astro.props as { lang: Lang; compact?: boolean; id?: string };
+const f = dicts[lang].form;
+---
+<form name="owner-lead" method="POST" action={href(lang, 'thanks')} data-netlify="true" data-netlify-honeypot="bot-field"
+      data-lead-form data-sending={f.sending} data-error={f.error} data-thanks={href(lang, 'thanks')}
+      class="rounded-2xl bg-white p-6 shadow-xl ring-1 ring-navy-900/10 sm:p-8">
+  <input type="hidden" name="form-name" value="owner-lead" />
+  <input type="hidden" name="language" value={lang} />
+  <p class="hidden"><label>Do not fill: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+  <h2 class="text-2xl font-semibold">{f.title}</h2>
+  <p class="mt-1 text-sm">{f.lead}</p>
+
+  <div class="mt-5 grid gap-4 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label class="label" for={`${id}-name`}>{f.name} *</label>
+      <input class="field" id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+    </div>
+    <div>
+      <label class="label" for={`${id}-email`}>{f.email} *</label>
+      <input class="field" id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+    </div>
+    <div>
+      <label class="label" for={`${id}-phone`}>{f.phone} *</label>
+      <input class="field" id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" required minlength="6" />
+    </div>
+    <div class="sm:col-span-2">
+      <label class="label" for={`${id}-street`}>{f.street} *</label>
+      <input class="field" id={`${id}-street`} name="street" type="text" autocomplete="street-address" required />
+    </div>
+    <div>
+      <label class="label" for={`${id}-postcode`}>{f.postcode} *</label>
+      <input class="field" id={`${id}-postcode`} name="postcode" type="text" autocomplete="postal-code" required />
+    </div>
+    <div>
+      <label class="label" for={`${id}-city`}>{f.city} *</label>
+      <input class="field" id={`${id}-city`} name="city" type="text" autocomplete="address-level2" required />
+    </div>
+    <div class={compact ? 'sm:col-span-2' : ''}>
+      <label class="label" for={`${id}-type`}>{f.type} *</label>
+      <select class="field" id={`${id}-type`} name="property-type" required>
+        <option value="">{f.choose}</option>
+        {f.types.map((x) => <option value={x}>{x}</option>)}
+      </select>
+    </div>
+    {compact ? (
+      <>
+        <input type="hidden" name="units" value="" />
+        <input type="hidden" name="message" value="" />
+      </>
+    ) : (
+      <>
+        <div>
+          <label class="label" for={`${id}-units`}>{f.units}</label>
+          <input class="field" id={`${id}-units`} name="units" type="number" min="1" max="999" inputmode="numeric" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="label" for={`${id}-message`}>{f.message}</label>
+          <textarea class="field" id={`${id}-message`} name="message" rows="3" maxlength="1000"></textarea>
+        </div>
+      </>
+    )}
+  </div>
+
+  <label class="mt-5 flex items-start gap-3 text-sm">
+    <input type="checkbox" name="consent" value="yes" required class="mt-1 size-4 accent-navy-900" />
+    <span>{f.consent} <a class="underline" href={href(lang, 'privacy')}>{f.privacy}</a>. *</span>
+  </label>
+
+  <button type="submit" class="btn mt-5 w-full">{f.submit}</button>
+  <p class="mt-3 text-center text-xs" data-status role="status" aria-live="polite">{f.note}</p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      const idle = status.textContent;
+      status.textContent = form.dataset.sending!;
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+        const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        if (!res.ok) throw new Error(String(res.status));
+        location.href = form.dataset.thanks!;
+      } catch {
+        status.textContent = form.dataset.error!;
+        status.classList.add('font-semibold', 'text-red-700');
+        btn.disabled = false;
+        setTimeout(() => { status.textContent = idle; status.classList.remove('font-semibold', 'text-red-700'); }, 8000);
+      }
+    });
+  });
+</script>
