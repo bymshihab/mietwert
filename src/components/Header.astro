@@ -1,0 +1,47 @@
+---
+import { dicts, href, languages, type Lang, type Page } from '../i18n';
+const { lang, page } = Astro.props as { lang: Lang; page: Page };
+const t = dicts[lang].nav;
+const links: [Page, string][] = [['', t.home], ['how-it-works', t.how], ['about', t.about]];
+---
+<header class="sticky top-0 z-40 border-b border-navy-900/10 bg-paper/95 backdrop-blur">
+  <div class="container-x flex h-16 items-center justify-between gap-4">
+    <a href={href(lang)} aria-label="MietWert"><img src="/logo.svg" alt="MietWert" width="156" height="38" class="h-9 w-auto" /></a>
+
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Main">
+      {links.map(([p, label]) => (
+        <a href={href(lang, p)} aria-current={p === page ? 'page' : undefined}
+           class="text-sm font-medium text-navy-900 hover:text-amber-600 aria-[current=page]:underline aria-[current=page]:decoration-amber-500 aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8">{label}</a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div class="flex overflow-hidden rounded-md border border-navy-900/25 text-xs font-semibold" role="group" aria-label={t.lang}>
+        {languages.map((l) => (
+          <a href={href(l, page)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}
+             class="px-2.5 py-1.5 uppercase text-navy-900 aria-[current=true]:bg-navy-900 aria-[current=true]:text-white">{l}</a>
+        ))}
+      </div>
+      <a href={href(lang, 'sell')} class="btn hidden !px-4 !py-2 text-sm lg:inline-flex">{t.cta}</a>
+      <button id="menu-btn" class="rounded-md p-2 text-navy-900 md:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label={t.menu}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="hidden border-t border-navy-900/10 bg-paper md:hidden" aria-label="Mobile">
+    <div class="container-x flex flex-col py-3">
+      {[...links, ['sell', t.sell] as [Page, string]].map(([p, label]) => (
+        <a href={href(lang, p)} class="py-3 font-medium text-navy-900">{label}</a>
+      ))}
+    </div>
+  </nav>
+</header>
+<script>
+  const btn = document.getElementById('menu-btn')!;
+  const nav = document.getElementById('mobile-nav')!;
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    nav.classList.toggle('hidden', open);
+  });
+</script>
