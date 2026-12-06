@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --color-navy-950: #0a1c2e;
+  --color-navy-900: #0f2a43;
+  --color-navy-700: #1f4468;
+  --color-navy-100: #e3eaf1;
+  --color-amber-500: #e8a33d;
+  --color-amber-600: #cf8a22;
+  --color-paper: #f7f5f0;
+  --color-slate-ink: #3d4b5a;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper font-sans text-slate-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-navy-900 tracking-tight; }
+  :focus-visible { outline: 3px solid var(--color-amber-500); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-lg bg-amber-500 px-6 py-3 font-semibold text-navy-950 shadow-sm transition hover:bg-amber-600 disabled:opacity-60; }
+  .btn-outline { @apply inline-flex items-center justify-center rounded-lg border-2 border-navy-900 px-5 py-2.5 font-semibold text-navy-900 transition hover:bg-navy-900 hover:text-white; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-16 sm:py-24; }
+  .field { @apply mt-1 block w-full rounded-lg border border-navy-900/25 bg-white px-3.5 py-2.5 text-navy-950 placeholder:text-slate-ink/50; }
+  .label { @apply text-sm font-medium text-navy-900; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
